@@ -3,6 +3,7 @@
 export * from './Address';
 export * from './AddressScores';
 export * from './Area';
+export * from './CaptionsType';
 export * from './CausingError';
 export * from './ErrorResponse';
 export * from './InputField';

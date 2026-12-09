@@ -107,7 +107,7 @@ example().catch(console.error);
 
 ## getSuggestionsByText
 
-> SuggestionsByTextResponse getSuggestionsByText(searchText, countryFilter, center, language)
+> SuggestionsByTextResponse getSuggestionsByText(searchText, countryFilter, center, language, captionsType)
 
 
 
@@ -139,6 +139,8 @@ async function example() {
     center: [49.0131,8.4279],
     // string | The preferred language for the response formatted according to [ISO-639-1](https://www.loc.gov/standards/iso639-2/php/code_list.php) for languages or [BCP47](https://tools.ietf.org/html/bcp47) for language variants. By default the service uses the language spoken in the country or region of the result. In case the given preferred language is not available in the data, the default language is used. (optional)
     language: en,
+    // CaptionsType | Selects how the suggestion captions (caption and subCaption) are composed.  * `ADDRESS_ONLY` - The captions contain only searchable address content, so concatenating caption and subCaption yields a valid search text.  * `WITH_REPRESENTATIVE_POSTAL_CODE` - For suggestions where no single postal code applies (e.g. localities), the subCaption additionally hints a representative postal code. This is display information that is not part of the search text, so clients must resubmit the suggestion\'s searchText instead of concatenating caption and subCaption. (optional)
+    captionsType: ...,
   } satisfies GetSuggestionsByTextRequest;
 
   try {
@@ -162,6 +164,7 @@ example().catch(console.error);
 | **countryFilter** | `Array<string>` | A comma-separated list of country codes according to [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) or [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) if referring to a subdivision. The search will only consider data from countries with these codes. If no filter is specified, all countries are taken into account. However, empty values are not allowed.     If a given subdivision code is not supported, only the first two digits referring to the country are considered in the search and a **warningCode** &#x60;GEOCODING_COUNTRY_FILTER_MODIFIED&#x60; is returned with the response. | [Optional] |
 | **center** | `Array<number>` | Defines a search center. The format of the &#x60;center&#x60; parameter is a comma-separated pair of double values setting the latitude and longitude, i. e. &#x60;&lt;lat&gt;,&lt;lon&gt;&#x60;. The values for the latitude from south to north between -90 and 90 and for the longitude between -180 and 180 from west to east are in degrees (WGS84/EPSG:4326). | [Optional] |
 | **language** | `string` | The preferred language for the response formatted according to [ISO-639-1](https://www.loc.gov/standards/iso639-2/php/code_list.php) for languages or [BCP47](https://tools.ietf.org/html/bcp47) for language variants. By default the service uses the language spoken in the country or region of the result. In case the given preferred language is not available in the data, the default language is used. | [Optional] [Defaults to `undefined`] |
+| **captionsType** | `CaptionsType` | Selects how the suggestion captions (caption and subCaption) are composed.  * &#x60;ADDRESS_ONLY&#x60; - The captions contain only searchable address content, so concatenating caption and subCaption yields a valid search text.  * &#x60;WITH_REPRESENTATIVE_POSTAL_CODE&#x60; - For suggestions where no single postal code applies (e.g. localities), the subCaption additionally hints a representative postal code. This is display information that is not part of the search text, so clients must resubmit the suggestion\&#39;s searchText instead of concatenating caption and subCaption. | [Optional] [Defaults to `undefined`] [Enum: ADDRESS_ONLY, WITH_REPRESENTATIVE_POSTAL_CODE] |
 
 ### Return type
 
